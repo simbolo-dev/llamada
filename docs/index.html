@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de nuestra llamada</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Son 6 preguntas rápidas, unos 3 minutos.">
+<meta property="og:title" content="Antes de nuestra llamada">
+<meta property="og:description" content="Son 6 preguntas rápidas, unos 3 minutos.">
+<meta property="og:image" content="https://simbolo-dev.github.io/llamada/portada.png">
+<meta property="og:url" content="https://simbolo-dev.github.io/llamada/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE   cercano y sereno, para contestar con el pulgar
+   IDEA    un muestrario de telas: cada pregunta es una muestra que se levanta
+   PICTURE las muestras que faltan asoman abajo, cortadas con tijera de picos
+   COLOUR  mezclilla, mostaza, vino, rosa, petróleo, teja, ciruela y blanco, siempre planos
+   TYPE    Ysabeau Office
+   LAYOUT  una pregunta por pantalla, sin cajas */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;font:500 20px/1.4 "Ysabeau Office",Optima,Candara,sans-serif;overflow:hidden}
+main{position:relative;height:100%;overflow:hidden}
+section{--h:11px;position:absolute;inset:0 0 calc((7 - var(--i))*var(--h)) 0;z-index:calc(9 - var(--i));background:var(--c);color:var(--t);transition:transform .55s cubic-bezier(.6,0,.2,1),visibility 0s .55s}
+section:not(:last-child)::after{content:"";position:absolute;left:0;right:0;top:calc(100% - .5px);height:6px;background:conic-gradient(from -45deg at 50% 100%,var(--c) 90deg,#0000 0) 0 0/12px 6px repeat-x}
+section.up{transform:translateY(calc(-100% - 8px));visibility:hidden}
+section.now{transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.sc{height:100%;overflow-y:auto;padding:12px max(24px,6vw) 24px}
+section:not(.now,.up) .sc{visibility:hidden;transition:visibility 0s .55s}
+.w{max-width:600px;min-height:100%;margin:0 auto;display:flex;flex-direction:column}
+.w>h1,.w>h2{margin-top:auto}
+.w>:last-child{margin-bottom:auto}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:14px;font-size:18px}
+h1,h2{margin:0;font-weight:500;letter-spacing:-.015em;line-height:1.04;text-wrap:balance;outline:0}
+h1{font-size:clamp(48px,14vw,84px)}
+h2{font-size:clamp(34px,9.4vw,50px)}
+p{margin:16px 0 0;max-width:34em}
+.hint{margin-top:8px;font-size:18px}
+button,.send{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{min-height:44px;padding-right:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.go,.send{display:block;width:100%;min-height:58px;margin-top:26px;padding:14px 20px;background:var(--t);color:var(--c);font-weight:700;font-size:21px;line-height:1.3;text-align:center;text-decoration:none}
+.opts{margin-top:14px}
+.opts label{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:47px;border-bottom:1px solid color-mix(in srgb,var(--t) 32%,transparent);font-size:21px;line-height:1.2;cursor:pointer}
+.opts label:has(:checked){font-weight:700}
+.opts input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:1.5px solid var(--t);display:grid;place-items:center;cursor:pointer}
+.opts input[type=radio]{border-radius:50%}
+.opts input:checked{background:var(--t)}
+.opts input:checked::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+textarea,.other{display:block;width:100%;margin-top:22px;padding:6px 0 10px;font:inherit;font-size:24px;line-height:1.3;color:inherit;background:none;border:0;border-bottom:2px solid var(--t);border-radius:0;resize:none}
+.other{margin-top:8px;font-size:21px}
+.other[hidden]{display:none}
+::placeholder{color:var(--t);opacity:.72}
+:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+textarea:focus-visible,.other:focus-visible{outline:0;border-bottom-width:3px}
+#msg{font-weight:700}
+#msg:empty{display:none}
+.copy{align-self:start;min-height:44px;margin-top:6px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#sum{margin-top:18px;border-top:1px solid #1d1a2640}
+#sum button{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #1d1a2640;line-height:1.25;overflow-wrap:anywhere}
+#sum span{display:block;font-size:17px;color:#5a5566}
+#end .send{background:#0d6b3f;color:#fff}
+@media(prefers-reduced-motion:reduce){section,section.now{transition:none}}
+</style>
+</head>
+<body>
+<main id="m">
+  <section style="--i:0;--c:#1f4e79;--t:#fff"><div class="sc"><div class="w">
+    <h1 tabindex="-1">Antes de nuestra llamada</h1>
+    <p>Son 6 preguntas rápidas, unos 3 minutos. Si no saben alguna, déjenla en blanco y la vemos en la llamada.</p>
+    <button class="go" type="button" data-go="1">Empezar</button>
+    <p class="hint">Silicio Labs</p>
+  </div></div></section>
+  <section id="end" style="--i:7;--c:#fff;--t:#1d1a26"><div class="sc"><div class="w">
+    <div class="nav"><button class="back" type="button" data-go="6">Atrás</button></div>
+    <h2 tabindex="-1">Listo, solo falta enviarlas</h2>
+    <a class="send" id="send" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <p id="msg" role="status"></p>
+    <p class="hint" id="nota"></p>
+    <button class="copy" id="copy" type="button">Copiar respuestas</button>
+    <div id="sum"></div>
+  </div></div></section>
+</main>
+<script>
+{
+// Número de WhatsApp que recibe las respuestas, con clave de país y sin signos (México: 52 + 10 dígitos).
+const WA='';
+const Q=[
+  {t:'¿Qué productos venden?',c:'#e8b23a',n:'#1d1a26'},
+  {t:'¿Quién les compra?',c:'#7d1f45',n:'#fff',k:'checkbox',o:['Tiendas','Mayoristas','Talleres o fábricas','Público en general','Otro']},
+  {t:'¿Cómo les llegan los pedidos hoy?',c:'#f0c4c0',n:'#1d1a26',k:'checkbox',o:['Tu papá visita a los clientes','WhatsApp','Llamadas','Redes sociales','Recomendación','Otro']},
+  {t:'¿Cuántos pedidos tienen al mes, más o menos?',c:'#1b5a55',n:'#fff',k:'radio',o:['Menos de 10','10 a 50','50 a 200','Más de 200','No sé']},
+  {t:'¿Qué tienen ya?',c:'#ec7a45',n:'#1d1a26',k:'checkbox',o:['Lista de precios','Catálogo','Fotos de los productos','Página web','Redes sociales','Control de inventario','Nada todavía']},
+  {t:'¿Qué parte de la venta depende más de tu papá hoy?',c:'#4a3570',n:'#fff'}
+];
+const KEY='antes-de-la-llamada-2',NADA='Nada todavía',$=id=>document.getElementById(id),m=$('m'),end=$('end');
+let S=Q.map(()=>({x:'',v:[]})),cur=0;
+end.insertAdjacentHTML('beforebegin',Q.map((q,i)=>`<section id="q${i}" data-q="${i}" style="--i:${i+1};--c:${q.c};--t:${q.n}"><div class="sc"><div class="w">
+<div class="nav"><button class="back" type="button" data-go="${i}">Atrás</button><span>${i+1} de ${Q.length}</span></div>
+<h2 tabindex="-1" id="t${i}">${q.t}</h2>${q.k==='checkbox'?'<p class="hint">Pueden marcar varias</p>':''}`+(q.k
+?`<div class="opts" role="group" aria-labelledby="t${i}">${q.o.map((o,j)=>`<label for="o${i}-${j}">${o}<input type="${q.k}" name="n${i}" id="o${i}-${j}" value="${o}"></label>`).join('')}</div>${q.o.includes('Otro')?`<input class="other" type="text" id="x${i}" maxlength="200" placeholder="¿Cuál?" aria-label="Otro: ¿cuál?" hidden>`:''}`
+:`<textarea id="x${i}" rows="3" maxlength="700" placeholder="Escriban aquí" aria-labelledby="t${i}"></textarea>`)
++`<button class="go" type="button" data-go="${i+2}">Siguiente</button></div></div></section>`).join(''));
+const P=[...m.children];
+
+const resp=i=>{const s=S[i],x=s.x.trim();return Q[i].k?s.v.map(v=>v==='Otro'&&x?'Otro: '+x:v).join(', '):x};
+const hay=()=>Q.some((q,i)=>resp(i));
+const texto=()=>'Hola, aquí van nuestras respuestas:\n\n'+Q.map((q,i)=>resp(i)&&`*${q.t}*\n${resp(i)}`).filter(Boolean).join('\n\n');
+const pintar=()=>{
+  Q.forEach((q,i)=>{
+    if(q.k&&$('x'+i))$('x'+i).hidden=!S[i].v.includes('Otro');
+  });
+  $('send').href=`https://wa.me/${WA}?text=`+encodeURIComponent(texto());
+  $('sum').replaceChildren(...Q.map((q,i)=>{
+    const b=document.createElement('button'),s=document.createElement('span');
+    b.type='button';b.dataset.go=i+1;s.textContent=q.t;b.append(s,resp(i)||'Sin responder');
+    return b;
+  }));
+  if(hay())$('msg').textContent='';
+};
+const ir=(n,foco=true)=>{
+  cur=n;
+  P.forEach((s,i)=>{s.classList.toggle('up',i<n);s.classList.toggle('now',i===n);s.inert=i!==n});
+  P[n].querySelector('.sc').scrollTop=0;
+  if(foco)P[n].querySelector('h1,h2').focus({preventScroll:true});
+};
+m.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)ir(+b.dataset.go)});
+m.addEventListener('input',e=>{
+  const t=e.target,i=+t.closest('section').dataset.q,todos=[...m.querySelectorAll(`[name=n${i}]`)];
+  if(t.name&&t.checked)todos.forEach(c=>{if(c!==t&&(t.value===NADA||c.value===NADA))c.checked=false});
+  S[i]={x:$('x'+i)?$('x'+i).value:'',v:todos.filter(c=>c.checked).map(c=>c.value)};
+  pintar();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+});
+const falta=()=>{$('msg').textContent='Contesten al menos una pregunta para poder enviarla.'};
+$('send').addEventListener('click',e=>{if(!hay()){e.preventDefault();falta()}});
+$('copy').addEventListener('click',async()=>{
+  if(!hay())return falta();
+  try{await navigator.clipboard.writeText(texto());$('msg').textContent='Copiadas. Péguenlas en nuestro chat de WhatsApp.'}
+  catch{$('msg').textContent='No se pudieron copiar. Usen el botón de WhatsApp.'}
+});
+$('nota').textContent=WA?'Se abre nuestro chat con sus respuestas ya escritas. Solo toquen enviar.':'Se abre WhatsApp con sus respuestas ya escritas. Elijan nuestro chat y toquen enviar.';
+const bueno=d=>Array.isArray(d)&&d.length===Q.length&&d.every(s=>s&&typeof s.x==='string'&&Array.isArray(s.v));
+const abrir=d=>{
+  let g=d&&d.S;
+  if(!g)try{g=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(bueno(g))S=g;
+  Q.forEach((q,i)=>{
+    if($('x'+i))$('x'+i).value=S[i].x;
+    m.querySelectorAll(`[name=n${i}]`).forEach(c=>{c.checked=S[i].v.includes(c.value)});
+  });
+  pintar();
+  ir(d&&P[d.cur]?d.cur:0,false);
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,cur}));
+hot?.ready?hot.ready(abrir):abrir(hot?.data);
+}
+</script>
+</body>
+</html>
